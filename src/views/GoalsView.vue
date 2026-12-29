@@ -1,26 +1,48 @@
 <script setup>
-
 import { ref } from 'vue';
 import { useRubesStore } from '@/composables/useRubesStore';
 
-const { state, addGoal } = useRubesStore();
+const { state, activeGoals, addGoal, modifyGoal, deleteGoal } = useRubesStore();
 
 const title = ref('');
 const category = ref('Busywork');
 const dailyAction = ref('');
+const editingId = ref(null);
+
+const resetForm = () => {
+  title.value = '';
+  category.value = 'Busywork';
+  dailyAction.value = '';
+  editingId.value = null;
+};
+
+const startEdit = (goal) => {
+  editingId.value = goal.id;
+  title.value = goal.title;
+  category.value = goal.category;
+  dailyAction.value = goal.dailyAction;
+};
 
 const handleSubmit = () => {
-  if (!title.value.trim() || !dailyAction.value.trim()) return
-  addGoal(title.value.trim(), category.value, dailyAction.value.trim())
-  title.value = ''
-  category.value = 'Busywork'
-  dailyAction.value = ''
-}
+  if (!title.value.trim() || !dailyAction.value.trim()) return;
 
+  if (editingId.value) {
+    modifyGoal(
+      title.value.trim(),
+      category.value,
+      dailyAction.value.trim(),
+      editingId.value
+    );
+  } else {
+    addGoal(title.value.trim(), category.value, dailyAction.value.trim());
+  }
+
+  resetForm();
+};
 </script>
 
 <template>
-    <section class="goals-view">
+  <section class="goals-view">
     <h2>Yearly Goals</h2>
 
     <form @submit.prevent="handleSubmit" class="goal-form">
@@ -43,15 +65,41 @@ const handleSubmit = () => {
         placeholder="Daily system (e.g. Run or walk 20 mins)"
         required
       />
-      <button type="submit">Add Goal</button>
+      <div class="form-actions">
+        <button type="submit">
+          {{ editingId ? 'Save Changes' : 'Add Goal' }}
+        </button>
+        <button
+          v-if="editingId"
+          type="button"
+          class="cancel-btn"
+          @click="resetForm"
+        >
+          Cancel
+        </button>
+      </div>
     </form>
 
-    <div v-if="state.goals.length === 0" class="empty">
+    <div v-if="activeGoals.length === 0" class="empty">
       No yearly goals yet. Add your first one above!
     </div>
 
     <ul v-else class="goal-list">
-      <li v-for="goal in state.goals" :key="goal.id" class="goal-card">
+      <li
+        v-for="goal in activeGoals"
+        :key="goal.id"
+        class="goal-card"
+        :class="{ editing: editingId === goal.id }"
+      >
+        <button
+          type="button"
+          class="edit-btn"
+          title="Edit goal"
+          aria-label="Edit goal"
+          @click="startEdit(goal)"
+        >
+          ✎
+        </button>
         <span class="badge">{{ goal.category }}</span>
         <h3>{{ goal.title }}</h3>
         <p><strong>Daily:</strong> {{ goal.dailyAction }}</p>
@@ -68,6 +116,15 @@ const handleSubmit = () => {
   margin-bottom: 1.5rem;
 }
 
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
 input, select, button {
   padding: 0.65rem;
   font-size: 1rem;
@@ -82,6 +139,10 @@ button {
   cursor: pointer;
 }
 
+.cancel-btn {
+  background: #777;
+}
+
 .goal-list {
   list-style: none;
   padding: 0;
@@ -91,9 +152,32 @@ button {
 }
 
 .goal-card {
+  position: relative;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 1rem;
+  padding-right: 2.75rem;
+}
+
+.goal-card.editing {
+  border-color: #42b883;
+}
+
+.edit-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: transparent;
+  color: #555;
+  padding: 0.25rem 0.45rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.edit-btn:hover {
+  background: #f0f0f0;
+  color: #222;
 }
 
 .badge {
