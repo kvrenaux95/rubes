@@ -1,0 +1,44 @@
+import { ref, watch } from 'vue'
+
+const STORAGE_KEY = 'rubes_data_v1'
+
+const load = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { goals: [], logs: {} }
+  } catch {
+    return { goals: [], logs: {} }
+  }
+}
+
+const state = ref(load())
+
+watch(
+  state,
+  (val) => localStorage.setItem(STORAGE_KEY, JSON.stringify(val)),
+  { deep: true }
+)
+
+export function useRubesStore() {
+  const addGoal = (title, category, dailyAction) => {
+    state.value.goals.push({
+      id: crypto.randomUUID(),
+      title,
+      category,
+      dailyAction, // e.g., "30 min coding"
+      createdAt: new Date().toISOString().slice(0, 10),
+    })
+  }
+
+  const toggleToday = (goalId) => {
+    const today = new Date().toISOString().slice(0, 10)
+    if (!state.value.logs[today]) state.value.logs[today] = {}
+    state.value.logs[today][goalId] = !state.value.logs[today][goalId]
+  }
+
+  const isDoneToday = (goalId) => {
+    const today = new Date().toISOString().slice(0, 10)
+    return !!state.value.logs[today]?.[goalId]
+  }
+
+  return { state, addGoal, toggleToday, isDoneToday }
+}
