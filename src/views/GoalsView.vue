@@ -76,7 +76,7 @@ input, select, button {
 }
 
 button {
-  background: #2c3e50;
+  background: #42b883;
   color: white;
   border: none;
   cursor: pointer;

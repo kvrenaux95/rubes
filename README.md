@@ -40,3 +40,6 @@ npm run dev
 ```sh
 npm run build
 ```
+
+Colour Codes:
+Buttons: #42b883
