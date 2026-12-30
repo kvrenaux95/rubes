@@ -1,45 +1,34 @@
-# rubes
+# RUBES
 
-This template should help get you started developing with Vue 3 in Vite.
+A personal goal-tracking app that turns long-term yearly goals into a simple daily system. Built with Vue 3 and Vite.
 
-## Recommended IDE Setup
+## Categories
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+RUBES organizes goals across five core areas:
+- **R**elationships
+- **U**nderstanding
+- **B**usywork
+- **E**xercise
+- **S**elf, Spirituality
 
-## Recommended Browser Setup
+## Features
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Goals View (`GoalsView.vue`):** Create, edit, and soft-delete yearly goals, each paired with a daily action.
+- **Today View (`TodayView.vue`):** Check off today's daily actions with a live progress bar.
+- **Local Persistence (`useRubesStore.js`):** Automatically saves goals and daily completion logs to `localStorage` under the `rubes_data_v1` key. Soft-deleting (`deleted: true`) keeps historical logs intact.
 
-## Type Support for `.vue` Imports in TS
+## Project Structure
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-Colour Codes:
-Buttons: #42b883
+```text
+src/
+├── components/
+│   ├── GoalCard.vue
+│   ├── DailyTaskRow.vue
+│   └── ConsistencyGrid.vue
+├── views/
+│   ├── TodayView.vue        # Default view: daily actions & progress
+│   ├── GoalsView.vue        # Manage yearly goals (Add / Edit / Soft Delete)
+│   └── ReviewView.vue       # Planned: weekly / monthly progress snapshot
+├── composables/
+│   └── useRubesStore.js     # Shared reactive state + localStorage sync
+└── App.vue

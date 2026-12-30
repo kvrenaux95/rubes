@@ -2,15 +2,15 @@
 import { computed } from 'vue'
 import { useRubesStore } from '../composables/useRubesStore'
 
-const { state, toggleToday, isDoneToday } = useRubesStore()
+const { activeGoals, toggleToday, isDoneToday } = useRubesStore()
 
 const completedCount = computed(
-  () => state.value.goals.filter((g) => isDoneToday(g.id)).length
+  () => activeGoals.value.filter((g) => isDoneToday(g.id)).length
 )
 
 const progressPercent = computed(() => {
-  if (state.value.goals.length === 0) return 0
-  return Math.round((completedCount.value / state.value.goals.length) * 100)
+  if (activeGoals.value.length === 0) return 0
+  return Math.round((completedCount.value / activeGoals.value.length) * 100)
 })
 </script>
 
@@ -18,7 +18,7 @@ const progressPercent = computed(() => {
   <section class="today-view">
     <h2>Today</h2>
 
-    <div v-if="state.goals.length === 0" class="empty">
+    <div v-if="activeGoals.length === 0" class="empty">
       Nothing scheduled yet. Switch to <strong>Goals</strong> to add a yearly goal and its daily action.
     </div>
 
@@ -27,12 +27,12 @@ const progressPercent = computed(() => {
         <div class="progress-bar" :style="{ width: progressPercent + '%' }"></div>
       </div>
       <p class="progress-text">
-        {{ completedCount }} / {{ state.goals.length }} done ({{ progressPercent }}%)
+        {{ completedCount }} / {{ activeGoals.length }} done ({{ progressPercent }}%)
       </p>
 
       <ul class="task-list">
         <li
-          v-for="goal in state.goals"
+          v-for="goal in activeGoals"
           :key="goal.id"
           class="task-row"
           :class="{ done: isDoneToday(goal.id) }"

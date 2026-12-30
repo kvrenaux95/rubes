@@ -93,12 +93,21 @@ const handleSubmit = () => {
       >
         <button
           type="button"
-          class="edit-btn"
+          class="icon-btn"
           title="Edit goal"
           aria-label="Edit goal"
           @click="startEdit(goal)"
         >
           ✎
+        </button>
+        <button
+          type="button"
+          class="icon-btn delete-btn"
+          title="Delete Goal"
+          aria-label="Delete Goal"
+          @click="deleteGoal(goal.id)"
+        >
+          x
         </button>
         <span class="badge">{{ goal.category }}</span>
         <h3>{{ goal.title }}</h3>
@@ -109,6 +118,33 @@ const handleSubmit = () => {
 </template>
 
 <style scoped>
+.card-actions {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.icon-btn {
+  background: transparent;
+  color: #555;
+  padding: 0.25rem 0.45rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.icon-btn:hover {
+  background: #f0f0f0;
+  color: #222;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
 .goal-form {
   display: flex;
   flex-direction: column;
@@ -155,7 +191,7 @@ button {
   position: relative;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  padding: 1rem;
+  padding: 4.5rem;
   padding-right: 2.75rem;
 }
 

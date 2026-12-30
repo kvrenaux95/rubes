@@ -32,7 +32,7 @@ export function useRubesStore() {
   }
 
   const modifyGoal = (newTitle, newCategory, newDailyAction, goalId) => {
-    const goal = state.value.goals.find((g) => g.id === goalId)
+    const goal = state.value.goals.find((goal) => goal.id === goalId)
     if (goal) {
       goal.title = newTitle
       goal.category = newCategory
@@ -42,14 +42,14 @@ export function useRubesStore() {
   }
 
   const deleteGoal = (goalId) => {
-    const goal = state.value.goals.find((g) => g.id === goalId)
+    const goal = state.value.goals.find((goal) => goal.id === goalId)
     if (goal) {
       goal.deleted = true
       goal.modifiedAt = new Date().toISOString().slice(0, 10)
     }
   }
 
-  const activeGoals = computed(() => state.value.goals.filter((g) => !g.deleted))
+  const activeGoals = computed(() => state.value.goals.filter((goal) => !goal.deleted))
 
   const toggleToday = (goalId) => {
     const today = new Date().toISOString().slice(0, 10)
